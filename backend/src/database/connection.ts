@@ -105,9 +105,7 @@ export function getPool(): DatabasePool {
 
 export function getDatabase(): Database {
   if (!singleDb) {
-    throw new Error(
-      "Database not initialized. Call initializeSchema() first."
-    );
+    throw new Error("Database not initialized. Call initializeSchema() first.");
   }
   return singleDb;
 }

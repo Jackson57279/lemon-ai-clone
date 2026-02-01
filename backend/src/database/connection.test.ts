@@ -1,4 +1,11 @@
-import { describe, test, expect, afterAll, beforeAll, afterEach } from "bun:test";
+import {
+  describe,
+  test,
+  expect,
+  afterAll,
+  beforeAll,
+  afterEach,
+} from "bun:test";
 import { unlinkSync } from "fs";
 import {
   getDatabase,
@@ -80,7 +87,7 @@ describe("Database Connection Pool", () => {
     closeDatabase();
     try {
       unlinkSync(TEST_POOL_DB_PATH);
-    } catch (_) {
+    } catch {
       /* File doesn't exist, ignore */
     }
   });
@@ -143,7 +150,9 @@ describe("Database Connection Pool", () => {
 
     const conn = pool.acquire();
     const tables = conn
-      .prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")
+      .prepare(
+        "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
+      )
       .all() as { name: string }[];
 
     const tableNames = tables.map((t) => t.name);
