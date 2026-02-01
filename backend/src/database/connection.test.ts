@@ -17,7 +17,8 @@ describe("Database Connection", () => {
   test("should connect to database", () => {
     const db = getDatabase();
     expect(db).toBeDefined();
-    expect(db.open).toBe(true);
+    const result = db.prepare("SELECT 1 as test").get() as { test: number };
+    expect(result.test).toBe(1);
   });
 
   test("should have conversations table", () => {
