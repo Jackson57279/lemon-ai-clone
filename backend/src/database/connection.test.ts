@@ -1,9 +1,14 @@
-import { describe, test, expect, afterAll, beforeAll } from "bun:test";
-import { getDatabase, closeDatabase, initializeSchema } from "./connection";
-import type { Database } from "bun:sqlite";
+import { describe, test, expect, afterAll, beforeAll, afterEach } from "bun:test";
+import {
+  getDatabase,
+  closeDatabase,
+  initializeSchema,
+  initializePool,
+  getPool,
+} from "./connection";
 
 const TEST_DB_PATH = ":memory:";
-let db: Database;
+const TEST_POOL_DB_PATH = "./test-pool.db";
 
 describe("Database Connection", () => {
   beforeAll(() => {
